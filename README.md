@@ -2,13 +2,13 @@
 
 | Thông tin | Nội dung |
 |---|---|
-| **Họ và tên** | `<HOÀNG ĐÌNH ĐIỆP>` |
-| **Mã sinh viên** | `<K235480106016>` |
-| **Lớp** | `<K59 KTP.K01>` |
+| **Họ và tên** | `HOÀNG ĐÌNH ĐIỆP` |
+| **Mã sinh viên** | `K235480106016` |
+| **Lớp** | `K59 KTP.K01` |
 | **Học phần** | Lập trình Web |
-| **Website Bài tập 1** | [https://bt1.`<tenmien>`](https://bt1.hoangdinhdiep.id.vn/) |
-| **Website Bài tập 2** | [https://bt2.`<tenmien>`](https://bt2.hoangdinhdiep.id.vn/) |
-| **API** | [https://bt2.`<tenmien>`/api/tacke](https://bt2.hoangdinhdiep.id.vn/api/tacke) |
+| **Website Bài tập 1** | [https://bt1.hoangdinhdiep.id.vn`](https://bt1.hoangdinhdiep.id.vn/) |
+| **Website Bài tập 2** | [https://bt2.hoangdinhdiep.id.vn`](https://bt2.hoangdinhdiep.id.vn/) |
+| **API** | [https://bt2.hoangdinhdiep.id.vn/api/tacke](https://bt2.hoangdinhdiep.id.vn/api/tacke) |
 
 ---
 
@@ -66,7 +66,8 @@ echo "MYSQL_ROOT_PASSWORD=<matkhau>" >> .env
 printf ".env\nnodered/data/node_modules\n" > .gitignore
 ```
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/826beee8-d496-4ba5-a279-1c33341513e4" />
+<img width="1280" height="678" alt="image" src="https://github.com/user-attachments/assets/cc8012e5-3c28-4211-b627-fe066971357c" />
+
 
 
 ## 1.4. Triển khai hệ thống dịch vụ bằng `docker-compose.yml`
@@ -226,12 +227,12 @@ Trong tunnel `btl-web-hoangdinhdiep` → **Public Hostname**, thêm 2 dòng:
 
 URL phải là `nginx:80` (tên dịch vụ Docker), không phải `localhost`.
 
-<img width="1024" height="576" alt="image" src="https://github.com/user-attachments/assets/2b957bd8-60c8-4a14-a454-06af42d74780" />
+<img width="1024" height="548" alt="image" src="https://github.com/user-attachments/assets/bb6e5b33-c03b-4815-8d10-eabc09fa7968" />
 
 
 ## 1.8. Kết quả vận hành thực tế qua tên miền thật
 
-Truy cập [[https://bt1.`<tenmien>](https://bt1.hoangdinhdiep.id.vn/)`](https://bt1.hoangdinhdiep.id.vn/):
+Truy cập https://bt1.hoangdinhdiep.id.vn/:
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/569a5d7d-122c-4ec8-9b94-b18df7e39df4" />
 
