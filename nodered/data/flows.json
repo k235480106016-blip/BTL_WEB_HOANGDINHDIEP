@@ -1,0 +1,67 @@
+[
+    {
+        "id": "a1124839a958f3cb",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f1",
+        "type": "tab",
+        "label": "BTL_API_Diep",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a1",
+        "type": "http in",
+        "z": "f1",
+        "name": "",
+        "url": "/api/tacke",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "a2"
+            ]
+        ]
+    },
+    {
+        "id": "a2",
+        "type": "function",
+        "z": "f1",
+        "name": "Xu ly du lieu",
+        "func": "let dssv = [\n  { name: 'Điệp', money: 500 },\n  { name: 'Cốp', money: 123 },\n  { name: 'David', money: 456 },\n  { name: 'Lan', money: 789 }\n];\nconst min = Number(msg.req && msg.req.query && msg.req.query.min) || 0;\ndssv = dssv\n  .filter(s => s.money >= min)\n  .sort((a, b) => b.money - a.money);\nconst tong = dssv.reduce((t, s) => t + s.money, 0);\nmsg.payload = {\n  ok: 1,\n  msg: 'thành công',\n  tong: tong,\n  dssv: dssv\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "a3"
+            ]
+        ]
+    },
+    {
+        "id": "a3",
+        "type": "http response",
+        "z": "f1",
+        "name": "",
+        "statusCode": "200",
+        "headers": {
+            "Content-Type": "application/json; charset=utf-8"
+        },
+        "x": 540,
+        "y": 100,
+        "wires": []
+    }
+]

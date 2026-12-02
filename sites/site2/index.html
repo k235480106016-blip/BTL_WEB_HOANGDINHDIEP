@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập 2 - Điệp</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f0f4f8;padding:40px}
+    .card{background:#fff;padding:30px 40px;border-radius:12px;box-shadow:0 2px 10px #0002;max-width:700px;margin:auto}
+    h1{color:#1565c0}
+    table{border-collapse:collapse;width:100%;margin-top:16px}
+    th,td{border:1px solid #ccc;padding:8px 12px;text-align:left}
+    th{background:#1565c0;color:#fff}
+    button{padding:8px 18px;background:#1565c0;color:#fff;border:0;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>BÀI TẬP LỚN - BÀI TẬP 2: REST API với Node-RED</h1>
+  <p>Họ và tên: <b>HOÀNG ĐÌNH ĐIỆP</b> | MSV: <b>K235480106016</b> | Lớp: <b>K59 KTP.K01</b> | Học phần: <b>Lập trình Web</b></p>
+
+  <label>Lọc số tiền tối thiểu: <input id="min" type="number" value="0"></label>
+  <button onclick="loadData()">Gọi API</button>
+  <p id="status"></p>
+  <table>
+    <thead><tr><th>#</th><th>Tên</th><th>Số tiền</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p id="sum"></p>
+</div>
+
+<script>
+async function loadData() {
+  const min = document.getElementById('min').value || 0;
+  const status = document.getElementById('status');
+  try {
+    const res = await fetch('/api/tacke?min=' + encodeURIComponent(min));
+    const data = await res.json();
+    status.textContent = 'ok = ' + data.ok + ' | msg = ' + data.msg;
+    const tb = document.getElementById('tbody');
+    tb.innerHTML = '';
+    data.dssv.forEach((sv, i) => {
+      tb.innerHTML += `<tr><td>${i + 1}</td><td>${sv.name}</td><td>${sv.money.toLocaleString('vi-VN')}</td></tr>`;
+    });
+    document.getElementById('sum').textContent = 'Tổng tiền: ' + data.tong.toLocaleString('vi-VN');
+  } catch (e) {
+    status.textContent = 'Lỗi gọi API: ' + e;
+  }
+}
+loadData();
+</script>
+</body>
+</html>
