@@ -1,0 +1,52 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: diep_nginx
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./sites:/usr/share/nginx/sites:ro
+    depends_on:
+      - nodered
+    restart: unless-stopped
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: diep_nodered
+    volumes:
+      - ./nodered/data:/data
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    ports:
+      - "1880:1880"
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:11
+    container_name: diep_mariadb
+    environment:
+      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: diep_phpmyadmin
+    environment:
+      - PMA_HOST=mariadb
+    ports:
+      - "8080:80"
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: diep_cloudflared
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
