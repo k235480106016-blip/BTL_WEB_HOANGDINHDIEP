@@ -1,14 +1,14 @@
-# BÀI TẬP LỚN - LẬP TRÌNH WEB (BTL_Web_Diep)
+# BÀI TẬP LỚN - LẬP TRÌNH WEB 
 
 | Thông tin | Nội dung |
 |---|---|
-| **Họ và tên** | `<HỌ TÊN ĐẦY ĐỦ>` |
-| **Mã sinh viên** | `<MÃ SINH VIÊN>` |
-| **Lớp** | `<LỚP>` |
+| **Họ và tên** | `<HOÀNG ĐÌNH ĐIỆP>` |
+| **Mã sinh viên** | `<K235480106016>` |
+| **Lớp** | `<K59 KTP.K01>` |
 | **Học phần** | Lập trình Web |
-| **Website Bài tập 1** | https://bt1.`<tenmien>` |
-| **Website Bài tập 2** | https://bt2.`<tenmien>` |
-| **API** | https://bt2.`<tenmien>`/api/tacke |
+| **Website Bài tập 1** | [https://bt1.`<tenmien>`](https://bt1.hoangdinhdiep.id.vn/) |
+| **Website Bài tập 2** | [https://bt2.`<tenmien>`](https://bt2.hoangdinhdiep.id.vn/) |
+| **API** | [https://bt2.`<tenmien>`/api/tacke](https://bt2.hoangdinhdiep.id.vn/api/tacke) |
 
 ---
 
@@ -31,7 +31,8 @@ wsl --shutdown
 
 Mở lại Ubuntu để cấu hình có hiệu lực.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/53c8e514-f01b-42e9-9aeb-ff2a69ca3b5e" />
+<img width="1280" height="656" alt="image" src="https://github.com/user-attachments/assets/9fd60ca6-faa2-470b-a78c-f364ce1778a9" />
+
 
 
 ## 1.2. Cài đặt Docker và Docker Compose
@@ -53,38 +54,11 @@ docker run hello-world
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bb14e790-ac49-42d7-b144-e7922904f83d" />
 
 
-## 1.3. Tạo cấu trúc dự án
+## 1.3. Tạo Cloudflare Tunnel với tên miền thật
 
-```bash
-mkdir -p ~/BTL_Web_Diep && cd ~/BTL_Web_Diep
-mkdir -p nginx/conf.d sites/site1 sites/site2 nodered/data images
-sudo chown -R 1000:1000 nodered/data
-git init
-```
-
-Cấu trúc dự án:
-
-```
-BTL_Web_Diep/
-├── docker-compose.yml
-├── .env                  (không đẩy lên GitHub)
-├── .gitignore
-├── README.md
-├── images/
-├── nginx/conf.d/default.conf
-├── nodered/data/
-└── sites/
-    ├── site1/index.html
-    └── site2/index.html
-```
-
-![Cấu trúc dự án](images/02_project_structure.png)
-
-## 1.4. Tạo Cloudflare Tunnel với tên miền thật
-
-1. Vào Cloudflare → **Zero Trust → Networks → Tunnels → Create a tunnel** → chọn **Cloudflared**, đặt tên `btl-web-diep`.
+1. Vào Cloudflare → **Zero Trust → Networks → Tunnels → Create a tunnel** → chọn **Cloudflared**, đặt tên `btl-web-hoangdinhdiep`.
 2. Chọn môi trường **Docker**, sao chép token.
-3. Lưu token vào file `.env` (file này không đẩy lên GitHub):
+3. Lưu token vào file `.env`:
 
 ```bash
 echo "TUNNEL_TOKEN=<token>" > .env
@@ -95,7 +69,7 @@ printf ".env\nnodered/data/node_modules\n" > .gitignore
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/826beee8-d496-4ba5-a279-1c33341513e4" />
 
 
-## 1.5. Triển khai hệ thống dịch vụ bằng `docker-compose.yml`
+## 1.4. Triển khai hệ thống dịch vụ bằng `docker-compose.yml`
 
 ```yaml
 services:
@@ -164,11 +138,12 @@ docker compose ps
 
 Kiểm tra Node-RED (`http://localhost:1880`) và phpMyAdmin (`http://localhost:8080`):
 
-![Node-RED](images/05_nodered_local.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d2032525-7e4a-45d3-9060-4f2ff991ac7f" />
 
-![phpMyAdmin](images/06_phpmyadmin.png)
 
-## 1.6. Cấu hình Nginx (Virtual Host) chạy 02 website cho 02 tên miền
+<img width="1024" height="576" alt="image" src="https://github.com/user-attachments/assets/db1abde6-a7ca-455b-b999-daf280d004b2" />
+
+## 1.5. Cấu hình Nginx (Virtual Host) chạy 02 website cho 02 tên miền
 
 File `nginx/conf.d/default.conf`:
 
@@ -176,7 +151,7 @@ File `nginx/conf.d/default.conf`:
 # Website 1 - Bài tập 1
 server {
     listen 80;
-    server_name bt1.<tenmien>;
+    server_name bt1.hoangdinhdiep.id.vn;
     root /usr/share/nginx/sites/site1;
     index index.html;
 }
@@ -184,7 +159,7 @@ server {
 # Website 2 - Bài tập 2
 server {
     listen 80;
-    server_name bt2.<tenmien>;
+    server_name .hoangdinhdiep.id.vn;
     root /usr/share/nginx/sites/site2;
     index index.html;
 
@@ -205,11 +180,12 @@ docker exec diep_nginx nginx -t
 docker exec diep_nginx nginx -s reload
 ```
 
-![Kiểm tra cấu hình Nginx](images/07_nginx_test.png)
+<img width="1456" height="819" alt="image" src="https://github.com/user-attachments/assets/7a7cd98f-03c1-4332-86b8-9b90713d09d3" />
 
-## 1.7. Website 1 (hiển thị thông tin cá nhân)
 
-File `sites/site1/index.html`:
+## 1.6. Website 1 (hiển thị thông tin cá nhân)
+
+File `HOÀNG ĐÌNH ĐIỆP, K235480106016, K59 KTP.K01`:
 
 ```html
 <!DOCTYPE html>
@@ -239,26 +215,28 @@ File `sites/site1/index.html`:
 </html>
 ```
 
-## 1.8. Cấu hình Public Hostname trên Cloudflare
+## 1.7. Cấu hình Public Hostname trên Cloudflare
 
-Trong tunnel `btl-web-diep` → **Public Hostname**, thêm 2 dòng:
+Trong tunnel `btl-web-hoangdinhdiep` → **Public Hostname**, thêm 2 dòng:
 
 | Subdomain | Domain | Type | URL |
 |---|---|---|---|
-| `bt1` | `<tenmien>` | HTTP | `nginx:80` |
-| `bt2` | `<tenmien>` | HTTP | `nginx:80` |
+| `bt1` | `hoangdinhdiep.id.vn` | HTTP | `nginx:80` |
+| `bt2` | `hoangdinhdiep.id.vn` | HTTP | `nginx:80` |
 
 URL phải là `nginx:80` (tên dịch vụ Docker), không phải `localhost`.
 
-![Public Hostname](images/08_public_hostname.png)
+<img width="1024" height="576" alt="image" src="https://github.com/user-attachments/assets/2b957bd8-60c8-4a14-a454-06af42d74780" />
 
-## 1.9. Kết quả vận hành thực tế qua tên miền thật
 
-Truy cập https://bt1.`<tenmien>`:
+## 1.8. Kết quả vận hành thực tế qua tên miền thật
 
-![Website 1 qua tên miền thật](images/09_site1_domain.png)
+Truy cập [[https://bt1.`<tenmien>](https://bt1.hoangdinhdiep.id.vn/)`](https://bt1.hoangdinhdiep.id.vn/):
 
-## 1.10. Tổng kết và bài học kinh nghiệm (Bài tập 1)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/569a5d7d-122c-4ec8-9b94-b18df7e39df4" />
+
+
+## 1.9. Tổng kết và bài học kinh nghiệm (Bài tập 1)
 
 **Kết quả:** dựng thành công Linux trên WSL, cài Docker và Docker Compose, chạy đồng thời 5 dịch vụ (`nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared`), cấu hình Nginx chạy 2 website theo 2 tên miền phụ và truy cập công khai qua HTTPS bằng Cloudflare Tunnel.
 
@@ -312,7 +290,8 @@ Cách nhập nhanh flow: menu ☰ → **Import** → dán JSON sau → **Deploy*
 ]
 ```
 
-![Flow Node-RED](images/10_nodered_flow.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/13421bef-1302-42ed-a668-2e10d3051a98" />
+
 
 Định dạng JSON phản hồi (giữ đúng mẫu `ok`, `msg`, `dssv`, thêm `tong`):
 
@@ -337,14 +316,15 @@ curl http://localhost:1880/api/tacke
 curl "http://localhost:1880/api/tacke?min=400"
 ```
 
-![Kiểm thử API bằng curl](images/11_api_curl.png)
+<img width="1024" height="576" alt="image" src="https://github.com/user-attachments/assets/d1056ee8-ac3c-40a3-be21-110b9b13a30d" />
+
 
 ## 2.2. Định tuyến API qua Reverse Proxy (Nginx)
 
 Nếu trang web ở `https://bt2.<tenmien>` gọi thẳng `http://localhost:1880`, trình duyệt sẽ báo **CORS** (khác nguồn gốc) và **Mixed Content** (trang HTTPS gọi HTTP). Giải pháp: web chỉ gọi đường dẫn tương đối `/api/...` trên cùng tên miền HTTPS, Nginx chuyển tiếp yêu cầu vào Node-RED trong mạng Docker:
 
 ```
-Trình duyệt ──HTTPS──► bt2.<tenmien>/api/tacke ──► Nginx ──► nodered:1880/api/tacke
+Trình duyệt ──HTTPS──► bt2.<hoangdinhdiep.id.vn>/api/tacke ──► Nginx ──► nodered:1880/api/tacke
 ```
 
 Đoạn cấu hình trong `default.conf`:
@@ -361,14 +341,15 @@ location /api/ {
 
 ```bash
 docker exec diep_nginx nginx -t && docker exec diep_nginx nginx -s reload
-curl https://bt2.<tenmien>/api/tacke
+curl https://bt2.<hoangdinhdiep.id.vn>/api/tacke
 ```
 
-![JSON trả về qua tên miền thật](images/12_api_json.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/daf2516d-dc6c-47f1-ad4b-31bce1180b82" />
+
 
 ## 2.3. Tích hợp Frontend (JavaScript fetch)
 
-File `sites/site2/index.html`:
+File `HOÀNG ĐÌNH ĐIỆP, K235480106016, K59 KTP.K01`:
 
 ```html
 <!DOCTYPE html>
@@ -430,13 +411,15 @@ Giải thích: `fetch('/api/tacke?...')` dùng đường dẫn tương đối n�
 
 ## 2.4. Kết quả vận hành thực tế qua tên miền thật
 
-Truy cập https://bt2.`<tenmien>`:
+Truy cập [https://bt2.`<tenmien>`](https://bt2.hoangdinhdiep.id.vn/):
 
-![Website 2 hiển thị dữ liệu từ API](images/13_site2_domain.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2da75e54-ca96-4f7f-83af-8dc92cfd3e64" />
+
 
 Tab Network trong DevTools (F12) cho thấy yêu cầu `tacke` trả về mã 200:
 
-![DevTools Network](images/14_devtools_network.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/db9bc9a4-3c03-4633-b7ba-4acdf1c471a3" />
+
 
 ## 2.5. Tổng kết và bài học kinh nghiệm (Bài tập 2)
 
@@ -455,15 +438,3 @@ Tab Network trong DevTools (F12) cho thấy yêu cầu `tacke` trả về mã 20
 
 ---
 
-# Mã nguồn trên GitHub
-
-```bash
-cd ~/BTL_Web_Diep
-git add .
-git commit -m "BTL Web - Diep"
-git branch -M main
-git remote add origin https://github.com/<username>/BTL_Web_Diep.git
-git push -u origin main
-```
-
-Repository ở chế độ **Public**, file `.env` không được đẩy lên.
