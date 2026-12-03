@@ -186,7 +186,7 @@ docker exec diep_nginx nginx -s reload
 
 ## 1.6. Website 1 (hiển thị thông tin cá nhân)
 
-File `HOÀNG ĐÌNH ĐIỆP, K235480106016, K59 KTP.K01`:
+File `sites/site1/index.html:`:
 
 ```html
 <!DOCTYPE html>
@@ -322,7 +322,7 @@ curl "http://localhost:1880/api/tacke?min=400"
 
 ## 2.2. Định tuyến API qua Reverse Proxy (Nginx)
 
-Nếu trang web ở `https://bt2.<tenmien>` gọi thẳng `http://localhost:1880`, trình duyệt sẽ báo **CORS** (khác nguồn gốc) và **Mixed Content** (trang HTTPS gọi HTTP). Giải pháp: web chỉ gọi đường dẫn tương đối `/api/...` trên cùng tên miền HTTPS, Nginx chuyển tiếp yêu cầu vào Node-RED trong mạng Docker:
+Nếu trang web ở `https://bt2.hoangdinhdiep.id.vn>` gọi thẳng `http://localhost:1880`, trình duyệt sẽ báo **CORS** (khác nguồn gốc) và **Mixed Content** (trang HTTPS gọi HTTP). Giải pháp: web chỉ gọi đường dẫn tương đối `/api/...` trên cùng tên miền HTTPS, Nginx chuyển tiếp yêu cầu vào Node-RED trong mạng Docker:
 
 ```
 Trình duyệt ──HTTPS──► bt2.<hoangdinhdiep.id.vn>/api/tacke ──► Nginx ──► nodered:1880/api/tacke
@@ -350,7 +350,7 @@ curl https://bt2.<hoangdinhdiep.id.vn>/api/tacke
 
 ## 2.3. Tích hợp Frontend (JavaScript fetch)
 
-File `HOÀNG ĐÌNH ĐIỆP, K235480106016, K59 KTP.K01`:
+File `sites/site2/index.html:`:
 
 ```html
 <!DOCTYPE html>
@@ -412,7 +412,7 @@ Giải thích: `fetch('/api/tacke?...')` dùng đường dẫn tương đối n�
 
 ## 2.4. Kết quả vận hành thực tế qua tên miền thật
 
-Truy cập [https://bt2.`<tenmien>`](https://bt2.hoangdinhdiep.id.vn/):
+Truy cập [https://bt2.`hoangdinhdiep.id.vn`](https://bt2.hoangdinhdiep.id.vn/):
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2da75e54-ca96-4f7f-83af-8dc92cfd3e64" />
 
